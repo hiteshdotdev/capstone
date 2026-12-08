@@ -8,6 +8,7 @@ on:
     paths: 
       - services/**
       - .github/workflows/test.yml
+  pull_request: 
 
 jobs:
   validating-changes:
