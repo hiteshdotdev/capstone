@@ -1,0 +1,20 @@
+services/go/api-golang: &api-golang
+  - "services/go/api-golang/**"
+  - "services/other/api-golang-migrator/**" # db migrations tied to the golang-api
+  - ".github/workflows/test.yml"
+
+services/other/api-golang-migrator: 
+  - *api-golang
+
+services/node/api-node:
+  - "services/node/api-node/**"
+  - ".github/workflows/test.yml"
+
+services/python/load-generator-python:
+  - "services/python/load-generator-python/**"
+  - ".github/workflows/test.yml"
+
+services/react/client-react:
+  - "services/react/client-react/**"
+  - ".github/workflows/test.yml"
+
