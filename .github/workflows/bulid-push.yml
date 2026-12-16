@@ -25,5 +25,8 @@ jobs:
           name: "task"
           version: 3.54.0
 
-      - run: task build-container-image-multi-arch
+      - run: task build-container-image
         working-directory: services/node/api-node
+
+      - run: docker tag hiteshdotdev/capstone-api-node:foobarbaz hiteshdotdev/capstone-api-node:latest
+      - run: docker push --all-tags hiteshdotdev/capstone-api-node
