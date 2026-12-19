@@ -24,6 +24,7 @@ jobs:
   build-push-container-image:
     runs-on: ubuntu-22.04
     needs: validating-changes
+    if: needs.validating-changes.outputs.services != '' && needs.validating-changes.outputs.services != '[]'
     strategy:
       fail-fast: false
       matrix:
