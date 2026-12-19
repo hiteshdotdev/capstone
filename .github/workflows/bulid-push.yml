@@ -58,4 +58,3 @@ jobs:
 
       - run: task build-container-image-multi-arch
         working-directory: ${{ matrix.services }}
-
