@@ -69,6 +69,6 @@ jobs:
           context: ${{ matrix.services }}
           platforms: linux/amd64,linux/arm64
           push: true
-          tags: hiteshdotdev/${{ steps.image-tag.outputs.image_tag }}
+          tags: ${{ steps.image-tag.outputs.image_tag }}
           cache-from: type=gha
           cache-to: type=gha,mode=max
