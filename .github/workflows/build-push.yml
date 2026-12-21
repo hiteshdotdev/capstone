@@ -39,14 +39,14 @@ jobs:
         with:
           fetch-depth: 0
 
+      - name: setting up docker buildx
+        uses: docker/setup-buildx-action@8d2750c68a42422c14e847fe6c8ac0403b4cbd6f
+
       - name: Login to Docker Hub
         uses: docker/login-action@c94ce9fb468520275223c153574b00df6fe4bcc9 # v3.7.0
         with:
           username: ${{ vars.DOCKERHUB_USERNAME }}
           password: ${{ secrets.DOCKERHUB_TOKEN }}
-
-      - name: setting up docker buildx
-        uses: docker/setup-buildx-action@8d2750c68a42422c14e847fe6c8ac0403b4cbd6f
 
       - name: installing taskfile
         uses: supplypike/setup-bin@8e3f88b4f143d9b5c3497f0fc12d45c83c123787 #v4
@@ -69,6 +69,6 @@ jobs:
           context: ${{ matrix.services }}
           platforms: linux/amd64,linux/arm64
           push: true
-          tags: ${{ steps.image-tag.outputs.image_tag}}
+          tags: hiteshdotdev/${{ matrix.services }}:${{ steps.image-tag.outputs.image_tag }}
           cache-from: type=gha
           cache-to: type=gha,mode=max
