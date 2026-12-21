@@ -58,9 +58,9 @@ jobs:
       - name: compute image tag
         id: image-tag
         run: |
-          version=foo
-          image_tag=foobar
-          echo "version=${version}" >> $GITHUB_OUTPUT
+          cd ${{ matrix.services }}
+          image_tag=$( task utils:generate-version-tag )
+          # echo "version=${version}" >> $GITHUB_OUTPUT
           echo "image_tag=${image_tag}" >> $GITHUB_OUTPUT
 
       - name: build and push images
@@ -69,6 +69,6 @@ jobs:
           context: ${{ matrix.services }}
           platforms: linux/amd64,linux/arm64
           push: true
-          tags: hiteshdotdev/${{ matrix.services }}:${{ steps.image-tag.outputs.image_tag }}
+          tags: hiteshdotdev/${{ steps.image-tag.outputs.image_tag }}
           cache-from: type=gha
           cache-to: type=gha,mode=max
