@@ -97,7 +97,7 @@ jobs:
           if [[ -n "$INPUT_VERSION" ]]; then
             version=$INPUT_VERSION
             image_tag=$( task utils:manual-version-tag -- "$SEINPUT_VERSIONRVICE" )
-          else [[ "$ENVIRONMENT" == "production" ]]; then 
+          elif [[ "$ENVIRONMENT" == "production" ]]; then 
             version=$( task  utils:generate-version -- "$SERVICE" )
             image_tag=$( task utils:generate-version-tag -- "$SERVICE" )
           else
