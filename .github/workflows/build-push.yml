@@ -58,6 +58,7 @@ jobs:
             echo "environment=staging" >> $GITHUB_OUTPUT
           fi
 
+
   build-push-container-image:
     runs-on: ubuntu-22.04
     needs: validating-changes
