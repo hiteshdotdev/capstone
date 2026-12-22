@@ -93,7 +93,7 @@ jobs:
             version=$( task  utils:generate-version -- "$SERVICE" )
             image_tag=$( task utils:generate-version-tag -- "$SERVICE" )
           else
-            version= $( task  utils:generate-extended-version -- "$SERVICE" )
+            version=$( task  utils:generate-extended-version -- "$SERVICE" )
             image_tag=$( task utils:generate-extended-version-tag -- "$SERVICE" )
           fi
           echo "version=${version}" >> $GITHUB_OUTPUT
