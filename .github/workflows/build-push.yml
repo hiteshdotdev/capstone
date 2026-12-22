@@ -53,11 +53,18 @@ jobs:
 
       - name: compute image tag
         id: image-tag
+        working-directory: ${{ matrix.services }}
+        env:
+          ENVIRONMENT: production
+          SERVICE: ${{ matrix.services }}
         run: |
-          cd ${{ matrix.services }}
-          image_tag=$( task utils:generate-version-tag )
-          # echo "version=${version}" >> $GITHUB_OUTPUT
-          echo "image_tag=${image_tag}" >> $GITHUB_OUTPUT
+          if [[ "$ENVIRONMENT" == "production" ]]; then 
+            version= $( task  utils:generate-version -- "$SERVICE" )
+            image_tag=$( task utils:generate-version-tag -- "$SERVICE" )
+          else
+            version= $( task  utils:generate-extended-version -- "$SERVICE" )
+            image_tag=$( task utils:generate-extended-version-tag -- "$SERVICE" )
+          fi
 
       - name: build and push images
         uses: docker/build-push-action@10e90e3645eae34f1e60eeb005ba3a3d33f178e8
