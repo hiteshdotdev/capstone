@@ -2,6 +2,10 @@ name: "Setup dependencies"
 description: "setting up tools and dependencies"
 
 #inputs
+inputs:
+  version: 
+    description: taskfile version
+    default: 3.54.0
 
 runs:
   using: composite
@@ -9,6 +13,6 @@ runs:
     - name: installing taskfile
       uses: supplypike/setup-bin@8e3f88b4f143d9b5c3497f0fc12d45c83c123787 #v4
       with:
-        uri: "https://github.com/go-task/task/releases/download/v3.54.0/task_linux_amd64.tar.gz"
+        uri: "https://github.com/go-task/task/releases/download/v${{ inputs.version }}/task_linux_amd64.tar.gz"
         name: "task"
-        version: 3.54.0
+        version: ${{ inputs.version }}
