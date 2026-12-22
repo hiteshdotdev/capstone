@@ -46,12 +46,12 @@ jobs:
             echo "services=${{ inputs.service }}" >> $GITHUB_OUTPUT
             echo "environment=development" >> $GITHUB_OUTPUT
           elif [[ "$github.ref_type" == "tag" ]]; then
-            tag="${GITHUB_REF_NAME}""
+            tag="${GITHUB_REF_NAME}"
             svc="${tag%%@*}"
             echo "services=[\"$svc\"]" >> $GITHUB_OUTPUT
             echo "environment=production" >> $GITHUB_OUTPUT
           else
-            echo "services=${{ steps.changes.outputs.changes }}" >> $GITHUB_OUTPUT
+            echo 'services=${{ steps.changes.outputs.changes }}' >> $GITHUB_OUTPUT
             echo "environment=staging" >> $GITHUB_OUTPUT
           fi
 
