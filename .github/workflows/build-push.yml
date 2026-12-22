@@ -8,12 +8,27 @@ on:
       - services/**
       - .github/workflows/build-push.yml  
   workflow_dispatch: 
+    inputs:
+      service:
+        description: service to build
+        required: true
+        type: choice
+        options:
+          - services/go/api-golang
+          - services/other/api-golang-migrator
+          - services/node/api-node
+          - services/python/load-generator-python
+          - services/react/client-react
+      version:
+        description: version to use for tagging images
+        required: false
 
 jobs:
   validating-changes:
     runs-on: ubuntu-22.04
     outputs:
-      services: ${{ steps.changes.outputs.changes }}
+      services: ${{ steps.set-output.outputs.services }}
+      environment: ${{ steps.set-output.outputs.environment }}
     steps:
       - name: checkout
         uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v4
@@ -24,10 +39,26 @@ jobs:
         with:
           filters: .github/utils/build-file-filters.yml
 
+      - name: setting up the output
+        id: set-output
+        run: |
+          if [[ "$github.ref_type" == "workflow_dispatch" ]]; then
+            echo "services=${{ inputs.service }}" >> $GITHUB_OUTPUT
+            echo "environment=development" >> $GITHUB_OUTPUT
+          elif [[ "$github.ref_type" == "tag" ]]; then
+            tag="${GITHUB_REF_NAME}""
+            svc="${tag%%@*}"
+            echo "services=[\"$svc\"]" >> $GITHUB_OUTPUT
+            echo "environment=production" >> $GITHUB_OUTPUT
+          else
+            echo "services=${{ steps.changes.outputs.changes }}" >> $GITHUB_OUTPUT
+            echo "environment=staging" >> $GITHUB_OUTPUT
+          fi
+
   build-push-container-image:
     runs-on: ubuntu-22.04
     needs: validating-changes
-    # if: needs.validating-changes.outputs.services != '' && needs.validating-changes.outputs.services != '[]'
+    if: needs.validating-changes.outputs.services != '' && needs.validating-changes.outputs.services != '[]'
     strategy:
       fail-fast: false
       matrix:
@@ -55,7 +86,7 @@ jobs:
         id: image-tag
         working-directory: ${{ matrix.services }}
         env:
-          ENVIRONMENT: production
+          ENVIRONMENT: ${{ needs.validating-changes.outputs.environment }}
           SERVICE: ${{ matrix.services }}
         run: |
           if [[ "$ENVIRONMENT" == "production" ]]; then 
