@@ -8,7 +8,7 @@ on:
     branches: 
       - main
     tags: 
-      - "*@[0-9]*.[0-9]*.[0-9]*"
+      - "**@[0-9]*.[0-9]*.[0-9]*"
 
   workflow_dispatch: 
     inputs:
@@ -91,9 +91,13 @@ jobs:
         working-directory: ${{ matrix.services }}
         env:
           ENVIRONMENT: ${{ needs.validating-changes.outputs.environment }}
+          INPUT_VERSION: ${{ github.event_name == 'workflow_dispatch' && inputs.version || '' }}
           SERVICE: ${{ matrix.services }}
         run: |
-          if [[ "$ENVIRONMENT" == "production" ]]; then 
+          if [[ -n "$INPUT_VERSION" ]]; then
+            version=$INPUT_VERSION
+            image_tag=$( task utils:manual-version-tag -- "$SEINPUT_VERSIONRVICE" )
+          else [[ "$ENVIRONMENT" == "production" ]]; then 
             version=$( task  utils:generate-version -- "$SERVICE" )
             image_tag=$( task utils:generate-version-tag -- "$SERVICE" )
           else
