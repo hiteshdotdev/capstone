@@ -59,7 +59,7 @@ jobs:
           SERVICE: ${{ matrix.services }}
         run: |
           if [[ "$ENVIRONMENT" == "production" ]]; then 
-            version= $( task  utils:generate-version -- "$SERVICE" )
+            version=$( task  utils:generate-version -- "$SERVICE" )
             image_tag=$( task utils:generate-version-tag -- "$SERVICE" )
           else
             version= $( task  utils:generate-extended-version -- "$SERVICE" )
