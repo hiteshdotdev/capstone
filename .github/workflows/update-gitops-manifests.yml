@@ -25,6 +25,10 @@ on:
           - developmennt
           - staging
           - production
+
+concurrency: 
+  group: ${{ github.workflow }}-gitops-${{ inputs.environment }}-${{ inputs.service }}
+  cancel-in-progress: false
     
 jobs:
   sample:
@@ -32,14 +36,30 @@ jobs:
     steps:
       - name: checkout
         uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v4
+
       - name: installing taskfile
         uses: ./.github/actions/setup-dependencies
+
+      - name: generate commit message
+        id: generate-commit-message
+        run: |
+          commit_message="chore: update ${{ inputs.environment }}, ${{ inputs.service }} and ${{ inputs.version }} [skip ci]"
+          echo "commit_message=${commit_message}" >> $GITHUB_OUTPUT
+
       - name: update manifests
         working-directory: ${{ inputs.service }}
         run: |
           task utils:update-image-tags-service \
             NEW_TAG=${{ inputs.version }} \
             ENVIRONMENT=${{ inputs.environment }}
+
       - name: check diff
         run: |
-          git dif
+          git --no-pager dif
+
+      - name: commit and push
+        working-directory: ${{ inputs.service }}
+        run: |
+          task utils:git:commit-push \
+            COMMIT_MSG=${{ steps.generate-commit-message.outputs.commit_message }} \
+            BRANCH=main

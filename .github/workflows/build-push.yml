@@ -65,6 +65,9 @@ jobs:
     runs-on: ubuntu-22.04
     needs: validating-changes
     if: needs.validating-changes.outputs.services != '' && needs.validating-changes.outputs.services != '[]'
+    permissions: 
+      actions: write # used to trigger deployment workflow
+      contents: read
     strategy:
       fail-fast: false
       matrix:
@@ -118,3 +121,12 @@ jobs:
           tags: ${{ steps.image-tag.outputs.image_tag }}
           cache-from: type=gha
           cache-to: type=gha,mode=max
+
+      - name: trigger deployment
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh workflow run update-gitops-manifests.yml \
+            -f service=${{ matrix.services }} \
+            -f version=${{ steps.image-tag.outputs.version }}
+            -f environment=${{ needs.validating-changes.outputs.environment }}
