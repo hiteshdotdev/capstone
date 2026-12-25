@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.0.1](https://github.com/hiteshdotdev/capstone/compare/services/other/api-golang-migrator@1.0.0...services/other/api-golang-migrator@1.0.1) (2026-12-25)
+
+
+### Chores
+
+* **services/other/api-golang-migrator:** Synchronize apis-and-db versions
+
 ## [1.3.1](https://github.com/sidpalas/capstone/compare/services/other/api-golang-migrator@1.3.0...services/other/api-golang-migrator@1.3.1) (2025-09-17)
 
 

@@ -1,5 +1,13 @@
 # Changelog
 
+## [1.0.1](https://github.com/hiteshdotdev/capstone/compare/services/go/api-golang@1.0.0...services/go/api-golang@1.0.1) (2026-12-25)
+
+
+### Chores
+
+* testing the workflow ([095c683](https://github.com/hiteshdotdev/capstone/commit/095c68342af25f4960375f260ea9d9d1f61eda62))
+* testing the workflow ([15c3c68](https://github.com/hiteshdotdev/capstone/commit/15c3c688dd0f94cb9818bce6d611979a86fbb4b5))
+
 ## [1.3.1](https://github.com/sidpalas/capstone/compare/services/go/api-golang@1.3.0...services/go/api-golang@1.3.1) (2025-09-17)
 
 
