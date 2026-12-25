@@ -31,7 +31,6 @@ func init() {
 }
 
 func main() {
-
 	r := gin.Default()
 	var tm time.Time
 	var reqCount int
