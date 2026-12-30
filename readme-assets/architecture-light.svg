@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 430" width="1200" height="430" role="img" aria-labelledby="t d">
+<title id="t">Application architecture</title><desc id="d">Traefik routes to the React client, Go API and Node API. Both APIs use PostgreSQL. A Python load generator calls the Node API, and a migration job prepares the database.</desc>
+<defs><marker id="flow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 10 5 0 10z" fill="#0969da"/></marker><marker id="mute" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 10 5 0 10z" fill="#59636e"/></marker></defs>
+<rect x=".5" y=".5" width="1199" height="429" rx="12" fill="#ffffff" stroke="#d1d9e0"/>
+<rect x="28" y="190" width="130" height="50" rx="25.0" fill="#fff8c5" stroke="#9a6700"/>
+<text x="93.0" y="220.0" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="15" font-weight="600" fill="#9a6700" text-anchor="middle">Browser</text>
+<rect x="210" y="28" width="962" height="374" rx="10" fill="#f6f8fa" stroke="#d1d9e0"/>
+<text x="228" y="55" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="14" font-weight="600" fill="#0969da" text-anchor="start">Kubernetes</text>
+<rect x="236" y="185" width="150" height="60" rx="8" fill="#ffffff" stroke="#d1d9e0"/>
+<text x="311.0" y="210.5" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="15" font-weight="600" fill="#1f2328" text-anchor="middle">Traefik</text>
+<text x="311.0" y="229.5" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="13" font-weight="400" fill="#59636e" text-anchor="middle">ingress</text>
+<rect x="530" y="80" width="220" height="60" rx="8" fill="#ffffff" stroke="#d1d9e0"/>
+<text x="640.0" y="105.5" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="15" font-weight="600" fill="#1f2328" text-anchor="middle">client-react</text>
+<text x="640.0" y="124.5" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="13" font-weight="400" fill="#59636e" text-anchor="middle">React, served by nginx</text>
+<rect x="530" y="185" width="220" height="60" rx="8" fill="#ffffff" stroke="#d1d9e0"/>
+<text x="640.0" y="210.5" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="15" font-weight="600" fill="#1f2328" text-anchor="middle">api-golang</text>
+<text x="640.0" y="229.5" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="13" font-weight="400" fill="#59636e" text-anchor="middle">Go, Gin</text>
+<rect x="530" y="290" width="220" height="60" rx="8" fill="#ffffff" stroke="#d1d9e0"/>
+<text x="640.0" y="315.5" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="15" font-weight="600" fill="#1f2328" text-anchor="middle">api-node</text>
+<text x="640.0" y="334.5" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="13" font-weight="400" fill="#59636e" text-anchor="middle">Node.js, Express</text>
+<rect x="920" y="185" width="220" height="60" rx="8" fill="#dafbe1" stroke="#1a7f37"/>
+<text x="1030.0" y="210.5" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="15" font-weight="600" fill="#1a7f37" text-anchor="middle">PostgreSQL</text>
+<text x="1030.0" y="229.5" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="13" font-weight="400" fill="#59636e" text-anchor="middle">CloudNativePG operator</text>
+<rect x="920" y="80" width="220" height="60" rx="8" fill="#ffffff" stroke="#d1d9e0"/>
+<text x="1030.0" y="105.5" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="15" font-weight="600" fill="#1f2328" text-anchor="middle">db-migrator</text>
+<text x="1030.0" y="124.5" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="13" font-weight="400" fill="#59636e" text-anchor="middle">pre-deploy job</text>
+<rect x="920" y="290" width="220" height="60" rx="8" fill="#ffffff" stroke="#d1d9e0"/>
+<text x="1030.0" y="315.5" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="15" font-weight="600" fill="#1f2328" text-anchor="middle">load-generator</text>
+<text x="1030.0" y="334.5" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="13" font-weight="400" fill="#59636e" text-anchor="middle">Python</text>
+<path d="M158 215H234" fill="none" stroke="#0969da" stroke-width="2" marker-end="url(#flow)"/>
+<path d="M386 215H528" fill="none" stroke="#0969da" stroke-width="2" marker-end="url(#flow)"/>
+<path d="M386 215H408V110H528" fill="none" stroke="#0969da" stroke-width="2" marker-end="url(#flow)"/>
+<path d="M386 215H408V320H528" fill="none" stroke="#0969da" stroke-width="2" marker-end="url(#flow)"/>
+<text x="522" y="100" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="12" font-weight="400" fill="#59636e" text-anchor="end">/</text>
+<text x="522" y="205" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="12" font-weight="400" fill="#59636e" text-anchor="end">/api/golang</text>
+<text x="522" y="310" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="12" font-weight="400" fill="#59636e" text-anchor="end">/api/node</text>
+<path d="M750 215H918" fill="none" stroke="#0969da" stroke-width="2" marker-end="url(#flow)"/>
+<path d="M750 306H830V230H918" fill="none" stroke="#0969da" stroke-width="2" marker-end="url(#flow)"/>
+<path d="M1030 140V183" fill="none" stroke="#0969da" stroke-width="2" marker-end="url(#flow)"/>
+<path d="M920 334H752" fill="none" stroke="#0969da" stroke-width="2" stroke-dasharray="6 5" marker-end="url(#flow)"/>
+</svg>
