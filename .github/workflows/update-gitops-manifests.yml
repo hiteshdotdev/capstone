@@ -63,3 +63,4 @@ jobs:
           task utils:git:commit-push \
             COMMIT_MSG="${{ steps.generate-commit-message.outputs.commit_message }}" \
             BRANCH=main
+
