@@ -1,5 +1,16 @@
 # Changelog
 
+## [2.0.0](https://github.com/hiteshdotdev/capstone/compare/services/react/client-react@1.0.0...services/react/client-react@2.0.0) (2026-12-30)
+
+
+### ⚠ BREAKING CHANGES
+
+* just doing a version bump
+
+### Features
+
+* updated major version ([#12](https://github.com/hiteshdotdev/capstone/issues/12)) ([f07b4ae](https://github.com/hiteshdotdev/capstone/commit/f07b4aeab1564097f292ac923f341f78669da982))
+
 ## [1.1.0](https://github.com/sidpalas/capstone/compare/services/react/client-react@1.0.10...services/react/client-react@1.1.0) (2025-09-17)
 
 
