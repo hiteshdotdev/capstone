@@ -1,0 +1,132 @@
+name: Build and Push Container Images
+
+on:
+  push: 
+    paths: 
+      - services/**
+      - .github/workflows/build-push.yml  
+    branches: 
+      - main
+    tags: 
+      - "**@[0-9]*.[0-9]*.[0-9]*"
+
+  workflow_dispatch: 
+    inputs:
+      service:
+        description: service to build
+        required: true
+        type: choice
+        options:
+          - services/go/api-golang
+          - services/other/api-golang-migrator
+          - services/node/api-node
+          - services/python/load-generator-python
+          - services/react/client-react
+      version:
+        description: version to use for tagging images
+        required: false
+
+jobs:
+  validating-changes:
+    runs-on: ubuntu-22.04
+    outputs:
+      services: ${{ steps.set-output.outputs.services }}
+      environment: ${{ steps.set-output.outputs.environment }}
+    steps:
+      - name: checkout
+        uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v4
+     
+      - name: collecting service changes
+        uses: dorny/paths-filter@v4
+        id: changes
+        with:
+          filters: .github/utils/build-file-filters.yml
+
+      - name: setting up the output
+        id: set-output
+        run: |
+          if [[ "$github.event_name" == "workflow_dispatch" ]]; then
+            echo "services=${{ inputs.service }}" >> $GITHUB_OUTPUT
+            echo "environment=development" >> $GITHUB_OUTPUT
+
+          elif [[ "$github.ref_type" == "tag" ]]; then
+            tag="${GITHUB_REF_NAME}"
+            svc="${tag%%@*}"
+            echo "services=[\"$svc\"]" >> $GITHUB_OUTPUT
+            echo "environment=production" >> $GITHUB_OUTPUT
+
+          else
+            echo 'services=${{ steps.changes.outputs.changes }}' >> $GITHUB_OUTPUT
+            echo "environment=staging" >> $GITHUB_OUTPUT  
+          fi
+
+
+  build-push-container-image:
+    runs-on: ubuntu-22.04
+    needs: validating-changes
+    if: needs.validating-changes.outputs.services != '' && needs.validating-changes.outputs.services != '[]'
+    permissions: 
+      actions: write # used to trigger deployment workflow
+      contents: read
+    strategy:
+      fail-fast: false
+      matrix:
+        services: ${{ fromJSON(needs.validating-changes.outputs.services) }}
+
+    steps:
+      - name: checkout
+        uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v4
+        with:
+          fetch-depth: 0
+
+      - name: setting up docker buildx
+        uses: docker/setup-buildx-action@8d2750c68a42422c14e847fe6c8ac0403b4cbd6f
+
+      - name: Login to Docker Hub
+        uses: docker/login-action@c94ce9fb468520275223c153574b00df6fe4bcc9 # v3.7.0
+        with:
+          username: ${{ vars.DOCKERHUB_USERNAME }}
+          password: ${{ secrets.DOCKERHUB_TOKEN }}
+
+      - name: installing taskfile
+        uses: ./.github/actions/setup-dependencies
+
+      - name: compute image tag
+        id: image-tag
+        working-directory: ${{ matrix.services }}
+        env:
+          ENVIRONMENT: ${{ needs.validating-changes.outputs.environment }}
+          INPUT_VERSION: ${{ github.event_name == 'workflow_dispatch' && inputs.version || '' }}
+          SERVICE: ${{ matrix.services }}
+        run: |
+          if [[ -n "$INPUT_VERSION" ]]; then
+            version=$INPUT_VERSION
+            image_tag=$( task utils:manual-version-tag -- "$SEINPUT_VERSIONRVICE" )
+          elif [[ "$ENVIRONMENT" == "production" ]]; then 
+            version=$( task  utils:generate-version -- "$SERVICE" )
+            image_tag=$( task utils:generate-version-tag -- "$SERVICE" )
+          else
+            version=$( task  utils:generate-extended-version -- "$SERVICE" )
+            image_tag=$( task utils:generate-extended-version-tag -- "$SERVICE" )
+          fi
+          echo "version=${version}" >> $GITHUB_OUTPUT
+          echo "image_tag=${image_tag}" >> $GITHUB_OUTPUT
+
+      - name: build and push images
+        uses: docker/build-push-action@10e90e3645eae34f1e60eeb005ba3a3d33f178e8
+        with:
+          context: ${{ matrix.services }}
+          platforms: linux/amd64,linux/arm64
+          push: true
+          tags: ${{ steps.image-tag.outputs.image_tag }}
+          cache-from: type=gha
+          cache-to: type=gha,mode=max
+
+      - name: trigger deployment
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh workflow run update-gitops-manifests.yml \
+            -f service=${{ matrix.services }} \
+            -f version=${{ steps.image-tag.outputs.version }} \
+            -f environment=${{ needs.validating-changes.outputs.environment }}
