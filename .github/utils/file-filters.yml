@@ -17,4 +17,3 @@ services/python/load-generator-python:
 services/react/client-react:
   - "services/react/client-react/**"
   - ".github/workflows/test.yml"
-
