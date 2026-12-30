@@ -1,4 +1,4 @@
-name: Testing Microservices
+name: Run Tests
 
 on:
   workflow_dispatch: 
