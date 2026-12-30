@@ -31,7 +31,7 @@ concurrency:
   cancel-in-progress: false
     
 jobs:
-  sample:
+  gitops-manifests:
     runs-on: ubuntu-22.04
     steps:
       - name: checkout
@@ -55,11 +55,11 @@ jobs:
 
       - name: check diff
         run: |
-          git --no-pager dif
+          git --no-pager diff
 
       - name: commit and push
         working-directory: ${{ inputs.service }}
         run: |
           task utils:git:commit-push \
-            COMMIT_MSG=${{ steps.generate-commit-message.outputs.commit_message }} \
+            COMMIT_MSG="${{ steps.generate-commit-message.outputs.commit_message }}" \
             BRANCH=main
