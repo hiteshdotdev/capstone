@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 720" width="1200" height="720" role="img" aria-labelledby="t d">
+<title id="t">CI/CD pipeline</title><desc id="d">Pull requests and pushes to main run tests. Pushes to main build changed services, push images to Docker Hub and dispatch a workflow that commits the new tag to the staging config. Release Please creates version tags that trigger builds. Two more workflows export traces and close stale issues.</desc>
+<defs><marker id="flow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 10 5 0 10z" fill="#58a6ff"/></marker><marker id="mute" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 10 5 0 10z" fill="#9198a1"/></marker></defs>
+<rect x=".5" y=".5" width="1199" height="719" rx="12" fill="#0d1117" stroke="#30363d"/>
+<rect x="28" y="57" width="156" height="50" rx="25.0" fill="#272115" stroke="#d29922"/>
+<text x="106.0" y="87.0" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="15" font-weight="600" fill="#d29922" text-anchor="middle">Pull request</text>
+<rect x="28" y="250" width="156" height="50" rx="25.0" fill="#272115" stroke="#d29922"/>
+<text x="106.0" y="280.0" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="15" font-weight="600" fill="#d29922" text-anchor="middle">Push to main</text>
+<rect x="244" y="30" width="440" height="122" rx="10" fill="#161b22" stroke="#30363d"/>
+<text x="262" y="57" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="14" font-weight="600" fill="#58a6ff" text-anchor="start">test.yml</text>
+<rect x="262" y="74" width="170" height="56" rx="8" fill="#21262d" stroke="#30363d"/>
+<text x="347.0" y="97.5" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="15" font-weight="600" fill="#e6edf3" text-anchor="middle">Detect changes</text>
+<text x="347.0" y="116.5" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="13" font-weight="400" fill="#9198a1" text-anchor="middle">paths-filter</text>
+<rect x="482" y="78" width="184" height="56" rx="8" fill="#21262d" stroke="#30363d"/>
+<rect x="478" y="74" width="184" height="56" rx="8" fill="#21262d" stroke="#30363d"/>
+<rect x="474" y="70" width="184" height="56" rx="8" fill="#21262d" stroke="#30363d"/>
+<text x="566.0" y="93.5" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="15" font-weight="600" fill="#e6edf3" text-anchor="middle">Test</text>
+<text x="566.0" y="112.5" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="13" font-weight="400" fill="#9198a1" text-anchor="middle">one job per service</text>
+<path d="M432 102H472" fill="none" stroke="#58a6ff" stroke-width="2" marker-end="url(#flow)"/>
+<rect x="764" y="66" width="408" height="50" rx="8" fill="#12261e" stroke="#3fb950"/>
+<text x="968.0" y="96.0" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="15" font-weight="600" fill="#3fb950" text-anchor="middle">Pass or fail per changed service</text>
+<path d="M684 91H762" fill="none" stroke="#58a6ff" stroke-width="2" marker-end="url(#flow)"/>
+<rect x="244" y="212" width="440" height="126" rx="10" fill="#161b22" stroke="#30363d"/>
+<text x="262" y="239" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="14" font-weight="600" fill="#58a6ff" text-anchor="start">build-push.yml</text>
+<rect x="262" y="256" width="170" height="56" rx="8" fill="#21262d" stroke="#30363d"/>
+<text x="347.0" y="279.5" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="15" font-weight="600" fill="#e6edf3" text-anchor="middle">Detect changes</text>
+<text x="347.0" y="298.5" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="13" font-weight="400" fill="#9198a1" text-anchor="middle">paths-filter</text>
+<rect x="482" y="260" width="184" height="56" rx="8" fill="#21262d" stroke="#30363d"/>
+<rect x="478" y="256" width="184" height="56" rx="8" fill="#21262d" stroke="#30363d"/>
+<rect x="474" y="252" width="184" height="56" rx="8" fill="#21262d" stroke="#30363d"/>
+<text x="566.0" y="275.5" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="15" font-weight="600" fill="#e6edf3" text-anchor="middle">Build</text>
+<text x="566.0" y="294.5" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="13" font-weight="400" fill="#9198a1" text-anchor="middle">amd64 + arm64</text>
+<path d="M432 284H472" fill="none" stroke="#58a6ff" stroke-width="2" marker-end="url(#flow)"/>
+<rect x="764" y="206" width="408" height="50" rx="8" fill="#12261e" stroke="#3fb950"/>
+<text x="968.0" y="226.5" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="15" font-weight="600" fill="#3fb950" text-anchor="middle">Docker Hub</text>
+<text x="968.0" y="245.5" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="13" font-weight="400" fill="#9198a1" text-anchor="middle">one repository per service</text>
+<path d="M684 231H762" fill="none" stroke="#58a6ff" stroke-width="2" marker-end="url(#flow)"/>
+<rect x="764" y="318" width="408" height="176" rx="10" fill="#161b22" stroke="#30363d"/>
+<text x="782" y="345" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="14" font-weight="600" fill="#58a6ff" text-anchor="start">update-gitops-manifests.yml</text>
+<rect x="782" y="360" width="372" height="50" rx="8" fill="#21262d" stroke="#30363d"/>
+<text x="968.0" y="390.0" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="15" font-weight="600" fill="#e6edf3" text-anchor="middle">Set new tag in config/staging.yaml</text>
+<rect x="782" y="428" width="372" height="50" rx="8" fill="#21262d" stroke="#30363d"/>
+<text x="968.0" y="448.5" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="15" font-weight="600" fill="#e6edf3" text-anchor="middle">Commit to main</text>
+<text x="968.0" y="467.5" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="13" font-weight="400" fill="#9198a1" text-anchor="middle">rebase and retry if another job pushed first</text>
+<path d="M968 410V426" fill="none" stroke="#58a6ff" stroke-width="2" marker-end="url(#flow)"/>
+<path d="M684 300H724V380H762" fill="none" stroke="#58a6ff" stroke-width="2" stroke-dasharray="6 5" marker-end="url(#flow)"/>
+<text x="736" y="304" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="13" font-weight="400" fill="#9198a1" text-anchor="start">dispatches</text>
+<rect x="244" y="412" width="440" height="122" rx="10" fill="#161b22" stroke="#30363d"/>
+<text x="262" y="439" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="14" font-weight="600" fill="#58a6ff" text-anchor="start">release-please.yml</text>
+<rect x="262" y="456" width="186" height="56" rx="8" fill="#21262d" stroke="#30363d"/>
+<text x="355.0" y="479.5" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="15" font-weight="600" fill="#e6edf3" text-anchor="middle">Open release PR</text>
+<text x="355.0" y="498.5" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="13" font-weight="400" fill="#9198a1" text-anchor="middle">version + changelog</text>
+<rect x="490" y="456" width="176" height="56" rx="8" fill="#21262d" stroke="#30363d"/>
+<text x="578.0" y="479.5" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="15" font-weight="600" fill="#e6edf3" text-anchor="middle">On merge, tag</text>
+<text x="578.0" y="498.5" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="13" font-weight="400" fill="#9198a1" text-anchor="middle">service@x.y.z</text>
+<path d="M448 484H488" fill="none" stroke="#58a6ff" stroke-width="2" marker-end="url(#flow)"/>
+<path d="M578 412V340" fill="none" stroke="#58a6ff" stroke-width="2" stroke-dasharray="6 5" marker-end="url(#flow)"/>
+<text x="566" y="382" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="13" font-weight="400" fill="#9198a1" text-anchor="end">tag starts a build</text>
+<path d="M184 82H242" fill="none" stroke="#58a6ff" stroke-width="2" marker-end="url(#flow)"/>
+<path d="M184 275H242" fill="none" stroke="#58a6ff" stroke-width="2" marker-end="url(#flow)"/>
+<path d="M184 275H214V122H242" fill="none" stroke="#58a6ff" stroke-width="2" marker-end="url(#flow)"/>
+<path d="M184 275H214V473H242" fill="none" stroke="#58a6ff" stroke-width="2" marker-end="url(#flow)"/>
+<path d="M28 566H1172" stroke="#30363d"/>
+<rect x="28" y="617" width="156" height="50" rx="25.0" fill="#272115" stroke="#d29922"/>
+<text x="106.0" y="647.0" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="15" font-weight="600" fill="#d29922" text-anchor="middle">Run completed</text>
+<rect x="244" y="590" width="440" height="104" rx="10" fill="#161b22" stroke="#30363d"/>
+<text x="262" y="617" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="14" font-weight="600" fill="#58a6ff" text-anchor="start">export-timing-data.yml</text>
+<text x="262" y="646" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="15" font-weight="400" fill="#e6edf3" text-anchor="start">Sends test, build and release runs</text>
+<text x="262" y="668" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="15" font-weight="400" fill="#e6edf3" text-anchor="start">to Honeycomb as OpenTelemetry traces</text>
+<path d="M184 642H242" fill="none" stroke="#58a6ff" stroke-width="2" marker-end="url(#flow)"/>
+<rect x="764" y="590" width="408" height="104" rx="10" fill="#161b22" stroke="#30363d"/>
+<text x="782" y="617" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="14" font-weight="600" fill="#58a6ff" text-anchor="start">close-stale-issues-and-prs.yml</text>
+<text x="782" y="646" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="15" font-weight="400" fill="#e6edf3" text-anchor="start">Nightly at 00:00 UTC</text>
+<text x="782" y="668" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="15" font-weight="400" fill="#e6edf3" text-anchor="start">Handles issues and PRs idle for 30 days</text>
+</svg>
