@@ -55,7 +55,7 @@ jobs:
 
       - name: check diff
         run: |
-          git --no-pager dif
+          git --no-pager diff
 
       - name: commit and push
         working-directory: ${{ inputs.service }}
